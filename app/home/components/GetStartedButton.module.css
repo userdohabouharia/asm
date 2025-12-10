@@ -1,0 +1,84 @@
+/* Get Started Button Styles */
+:root {
+  --accent: #0077ff;
+  --accent-2: #00c6ff;
+}
+
+/* Single Get Started button styled with FAB visuals */
+.getStarted {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  min-width: 140px;
+  height: 56px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #245a15, #ffbf00);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  border: none;
+  cursor: pointer;
+  z-index: 9999;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms;
+  font-size: 1rem;
+}
+
+.getStarted:active {
+  transform: translateY(1px);
+}
+
+.getStarted:focus {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+  transform: translateY(-4px);
+  outline: none;
+}
+
+.getStarted:hover {
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.411);
+  transform: translateY(-6px);
+    background: linear-gradient(90deg, #ffbf00, #245a15);
+
+}
+
+/* gentle floating animation */
+@keyframes fabFloat {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.float {
+  animation: fabFloat 3.8s ease-in-out infinite;
+}
+
+/* scroll progress bar */
+.scrollProgress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 4px;
+  width: 0;
+  background: linear-gradient(90deg, #245a15, #ffbf00);
+  z-index: 10000;
+  transition: width 100ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float {
+    animation: none;
+  }
+  .getStarted {
+    transition: none;
+  }
+}

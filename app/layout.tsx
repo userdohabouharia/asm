@@ -8,6 +8,8 @@ import {
   UserButton,
 } from '@clerk/nextjs'
 import { Geist, Geist_Mono } from "next/font/google";
+import FloatingNavbar from "./home/components/FloatingNavbar";
+import GetStartedFAB from "./home/components/GetStartedFAB";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -36,6 +38,8 @@ export default function RootLayout({
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
+          <FloatingNavbar />
+          <GetStartedFAB />
           {/* <header className="flex justify-end items-center p-4 gap-4 h-16">
             <SignedOut>
               <SignInButton />
@@ -53,6 +57,5 @@ export default function RootLayout({
         </body>
       </html>
     </ClerkProvider>
-
   );
 }

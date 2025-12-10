@@ -1,0 +1,235 @@
+/* Footer stylesheet with animated waves */
+:root {
+  --primary: #33cc6b;
+  --accent: #f5c73d;
+  --bg: #ffffff;
+  --text: #e9eee8;
+  --muted: #afc0af;
+  --wave1: #071a09;
+  --wave2: #08230a;
+  --wave3: #0b340d;
+  --icon-bg: rgba(245, 199, 61, 0.14);
+  --icon-hover: rgba(245, 199, 61, 0.22);
+  --link-color: #ffffff;
+}
+
+.footer {
+  position: relative;
+  width: 100%;
+  padding: 40px 20px 60px;
+  box-sizing: border-box;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.wavesBackground {
+  position: absolute;
+  overflow: hidden;
+  z-index: 1;
+  left: 50%;
+  right: 0;
+  transform: translateX(-50%);
+  bottom: -69px;
+  width: 150vw;
+  height: 1000px;
+  pointer-events: none;
+}
+
+.wavesSvg {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 480px;
+  transform: translateX(-60%) scaleY(3.2) scaleX(2.25);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
+.footerContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  position: relative;
+  z-index: 3;
+  transform: translateY(-20px);
+  max-width: 9xl;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: 36px;
+  font-weight: bold;
+  font-family: Georgia, serif;
+  color: #0F392B;
+}
+
+.tagline {
+  color: #D4AF37;
+  letter-spacing: 0.125em;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.socials {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.socialsLink {
+  background: var(--icon-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--link-color);
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease, color 180ms ease;
+  cursor: pointer;
+}
+
+.socialsLink:hover,
+.socialsLink:focus {
+  background: var(--icon-hover);
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(2, 6, 12, 0.45);
+  outline: none;
+}
+
+/* Facebook */
+.facebook:hover,
+.facebook:focus {
+  background: #1877f2;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(24, 119, 242, 0.4);
+}
+
+/* X (Twitter) */
+.x:hover,
+.x:focus {
+  background: #000000;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* Instagram */
+.instagram:hover,
+.instagram:focus {
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(224, 148, 51, 0.4);
+}
+
+/* LinkedIn */
+.linkedin:hover,
+.linkedin:focus {
+  background: #0a66c2;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(10, 102, 194, 0.4);
+}
+
+.links {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.linksItem {
+  margin: 0;
+}
+
+.linksItem + .linksItem {
+  margin-left: 14px;
+}
+
+.linksLink {
+  color: var(--link-color);
+  text-decoration: none;
+  font-weight: 500;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+  transition: color 160ms ease, transform 160ms ease;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.linksLink:hover,
+.linksLink:focus {
+  transform: translateY(-4px);
+  color: #ffffff;
+  outline: none;
+}
+
+.legal {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.wave {
+  transform-origin: center;
+}
+
+.wave1 {
+  animation: waveMove 5s linear infinite;
+}
+
+.wave2 {
+  animation: waveMove 9s linear infinite reverse;
+}
+
+.wave3 {
+  animation: waveMove 7s linear infinite;
+}
+
+@keyframes waveMove {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-6%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave1,
+  .wave2,
+  .wave3 {
+    animation: none;
+  }
+}
+
+@media (min-width: 800px) {
+  .footer {
+    padding-bottom: 80px;
+  }
+
+  .links {
+    gap: 20px;
+  }
+
+  .linksItem + .linksItem {
+    margin-left: 20px;
+  }
+}
